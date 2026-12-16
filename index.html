@@ -15,134 +15,10 @@
   <!-- Library html2canvas untuk Download E-Pass menjadi JPG -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            heading: ['Plus Jakarta Sans', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          },
-          colors: {
-            royal: {
-              deep: '#2E1065',      // Ungu Gelap Pekat
-              dark: '#3B0764',      // Ungu Royal Tua
-              primary: '#7E22CE',   // Ungu Royal Utama
-              vivid: '#9333EA',     // Ungu Cerah
-              lilac: '#C084FC',     // Ungu Muda Pastel
-              soft: '#E9D5FF',      // Ungu Muda Lembut
-              lavender: '#F3E8FF',  // Lavender Lembut (Card/Section)
-              mist: '#FAF5FF',      // Latar Utama Lavender Muda
-              gold: '#D97706',      // Aksen Emas Hangat
-              goldBright: '#F59E0B',// Aksen Emas Terang
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    /* Pola latar belakang mewah bernuansa perpaduan ungu royal & lavender */
-    .royal-pattern {
-      background-color: #2E1065;
-      background-image: 
-        radial-gradient(circle at 18% 22%, rgba(192, 132, 252, 0.22) 0%, transparent 48%),
-        radial-gradient(circle at 82% 78%, rgba(126, 34, 206, 0.35) 0%, transparent 50%),
-        radial-gradient(rgba(233, 213, 255, 0.14) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px;
-    }
-
-    /* Logo Wajib Satuan 04091 sebagai watermark di tengah Hero Section */
-    .hero-logo-watermark {
-      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 56%, transparent 74%);
-      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 56%, transparent 74%);
-      filter: drop-shadow(0 0 36px rgba(192, 132, 252, 0.45)) contrast(1.06) saturate(1.12);
-    }
-
-    /* Kolase foto kegiatan di sekeliling logo Wajib Satuan pada Hero */
-    .hero-photo-wall {
-      position: absolute;
-      inset: 84px 0 0;
-      z-index: 1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .hero-photo-card {
-      position: absolute;
-      width: clamp(180px, 15vw, 238px);
-      aspect-ratio: 4 / 5;
-      padding: 5px;
-      overflow: hidden;
-      border: 1px solid rgba(233, 213, 255, 0.72);
-      border-radius: 1.35rem;
-      background: linear-gradient(145deg, rgba(233, 213, 255, 0.88), rgba(192, 132, 252, 0.45));
-      box-shadow: 0 22px 58px rgba(15, 4, 40, 0.48), 0 0 24px rgba(192, 132, 252, 0.16);
-      opacity: 0.42;
-      will-change: transform;
-    }
-    .hero-photo-card img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 1.05rem;
-      filter: saturate(0.82) contrast(1.04);
-    }
-    .hero-photo-card::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border-radius: 1.05rem;
-      background: linear-gradient(155deg, rgba(46, 16, 101, 0.02) 18%, rgba(46, 16, 101, 0.34) 100%);
-    }
-    .hero-photo-card--one {
-      top: 22px;
-      left: clamp(24px, 4.5vw, 78px);
-      transform: rotate(-8deg);
-    }
-    .hero-photo-card--two {
-      top: 42px;
-      right: clamp(24px, 4.5vw, 78px);
-      transform: rotate(8deg);
-    }
-    .hero-photo-card--three {
-      top: 390px;
-      left: clamp(38px, 7vw, 118px);
-      width: clamp(165px, 13.5vw, 215px);
-      transform: rotate(6deg);
-    }
-    .hero-photo-card--four {
-      top: 370px;
-      right: clamp(38px, 7vw, 118px);
-      width: clamp(165px, 13.5vw, 215px);
-      transform: rotate(-6deg);
-    }
-    @media (max-width: 1279px) {
-      .hero-photo-card {
-        width: clamp(112px, 14vw, 168px);
-        opacity: 0.23;
-        border-radius: 1rem;
-      }
-      .hero-photo-card--one { top: 56px; left: -18px; }
-      .hero-photo-card--two { top: 72px; right: -18px; }
-      .hero-photo-card--three,
-      .hero-photo-card--four { display: none; }
-    }
-    @media (max-width: 639px) {
-      .hero-photo-wall { inset: 76px 0 0; }
-      .hero-photo-card {
-        width: 94px;
-        padding: 3px;
-        opacity: 0.16;
-        border-radius: 0.8rem;
-      }
-      .hero-photo-card img { border-radius: 0.62rem; }
-      .hero-photo-card::after { inset: 3px; border-radius: 0.62rem; }
-      .hero-photo-card--one { top: 42px; left: -28px; transform: rotate(-10deg); }
-      .hero-photo-card--two { top: 54px; right: -28px; transform: rotate(10deg); }
-    }
-</style>
+  <!-- Custom CSS Terpisah -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Custom JavaScript & Tailwind Config Terpisah -->
+  <script src="js/script.js"></script>
 </head>
 <body class="bg-royal-mist text-slate-800 font-sans antialiased selection:bg-royal-primary selection:text-white">
 
@@ -225,7 +101,7 @@
         <!-- Judul Utama -->
         <p class="font-serif italic text-royal-lilac text-lg sm:text-2xl mb-2 drop-shadow">Selamat Datang di Puncak Perayaan</p>
         <h1 class="font-serif font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-tight tracking-tight text-white mb-4 drop-shadow-md">
-          Dies Maulidiyah Racana Al-Faraby <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-soft via-royal-lilac to-royal-goldBright"></span><br>
+          Dies Maulidiyah <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-soft via-royal-lilac to-royal-goldBright">Racana Al-Faraby</span><br>
           <span class="text-2xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-purple-100">UNIDA Gontor • Ponorogo</span>
         </h1>
 
@@ -256,7 +132,7 @@
             </div>
             <div>
               <span class="block text-[11px] uppercase tracking-wider text-royal-lilac">Waktu & Dresscode</span>
-              <span class="font-heading font-bold text-sm text-white">19.30 WIB • Seragam Pramuka / Batik ber scraft</span>
+              <span class="font-heading font-bold text-sm text-white">19.30 WIB • Seragam Pramuka / Batik berscraft</span>
             </div>
           </div>
 
@@ -332,8 +208,8 @@
           </p>
         </div>
 
-        <!-- Kategori 2: Delegasi Racana & Kwartir (Putri) -->
-       <div class="bg-white rounded-2xl p-6 border border-purple-200/80 shadow-sm hover:border-royal-primary hover:shadow-md hover:shadow-purple-200/50 transition-all">
+        <!-- Kategori 4: Delegasi Racana & Kwartir (Putri) -->
+        <div class="bg-white rounded-2xl p-6 border border-purple-200/80 shadow-sm hover:border-royal-primary hover:shadow-md hover:shadow-purple-200/50 transition-all">
           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-primary to-royal-dark text-royal-soft flex items-center justify-center text-xl mb-5 shadow-sm">
             <i class="fa-solid fa-handshake-angle"></i>
           </div>
@@ -409,7 +285,7 @@
               <select id="guest-status" required
                 class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm bg-white transition-all">
                 <option value="Hadir di Lokasi">Hadir di Lokasi</option>
-                <option value="Hadir (Perwakilan / Delegasi)">Hadir (Perwakilan / Delegas)</option>
+                <option value="Hadir (Perwakilan / Delegasi)">Hadir (Perwakilan / Delegasi)</option>
                 <option value="Berhalangan Hadir (Kirim Doa)">Berhalangan Hadir (Kirim Doa)</option>
               </select>
             </div>
@@ -427,12 +303,11 @@
         <!-- ==================== E-PASS / KARTU TAMU DIGITAL (MUNCUL SETELAH SUBMIT) ==================== -->
         <div id="epass-result" class="hidden">
           <div class="text-center mb-6">
-
             <h3 class="font-serif font-bold text-2xl sm:text-3xl text-royal-deep">E-Pass Tamu Undangan</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-1">Tunjukkan E-Pass digital ini kepada Panitia Penerima Tamu di pintu masuk Hall Utama UNIDA Ponorogo.</p>
           </div>
           
-         <!-- Visual Kartu E-Pass VIP -->
+          <!-- Visual Kartu E-Pass VIP -->
           <div id="epass-card" class="max-w-xl mx-auto rounded-3xl overflow-hidden shadow-xl border-2 border-royal-lilac bg-gradient-to-br from-royal-deep via-royal-dark to-purple-950 text-white">
             <!-- Top Header Pass dengan Emblem Logo Al-Faraby -->
             <div class="bg-gradient-to-r from-royal-primary via-royal-vivid to-purple-600 px-6 py-3.5 flex items-center justify-between text-white">
@@ -511,14 +386,13 @@
 
           <!-- Tombol Aksi E-Pass -->
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto mt-3">
-            <!-- TAMBAHKAN TOMBOL INI -->
             <button type="button" onclick="downloadEPassJPG()" id="btn-download-jpg" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-royal-vivid to-royal-primary hover:from-purple-500 hover:to-purple-600 text-white font-heading font-bold text-sm px-5 py-3.5 rounded-xl shadow-md border border-royal-lilac/40 transition-all">
               <i class="fa-solid fa-download text-royal-goldBright"></i>
               <span>Download E-Pass (JPG)</span>
             </button>
             
             <button type="button" onclick="copyEPass()" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-royal-lavender hover:bg-royal-soft text-royal-deep font-heading font-bold text-sm px-5 py-3.5 rounded-xl border border-royal-lilac/60 transition-all">
-            <i class="fa-regular fa-copy"></i>
+              <i class="fa-regular fa-copy"></i>
               <span>Salin Detail E-Pass</span>
             </button>
           </div>
@@ -651,232 +525,5 @@
     </div>
   </footer>
 
-  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
-  <script>
-    // 1. Mobile Navigation Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // 2. Countdown Timer Real-Time menuju 9 Januari 2027 19:30 WIB
-    const eventTargetDate = new Date('2027-01-09T19:30:00+07:00').getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = eventTargetDate - now;
-
-      const elDays = document.getElementById('cd-days');
-      const elHours = document.getElementById('cd-hours');
-      const elMinutes = document.getElementById('cd-minutes');
-      const elSeconds = document.getElementById('cd-seconds');
-
-      if (!elDays) return;
-
-      if (distance <= 0) {
-        elDays.textContent = '00';
-        elHours.textContent = '00';
-        elMinutes.textContent = '00';
-        elSeconds.textContent = '00';
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      elDays.textContent = String(days).padStart(2, '0');
-      elHours.textContent = String(hours).padStart(2, '0');
-      elMinutes.textContent = String(minutes).padStart(2, '0');
-      elSeconds.textContent = String(seconds).padStart(2, '0');
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // 4. Form Buku Tamu: kirim ke Google Spreadsheet lalu generate E-Pass
-    // GANTI URL DI BAWAH dengan URL Web App Google Apps Script setelah Deploy.
-    const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxCAMstAxfotrLwr5az0TnHGiAqcqLoyhOegxi_bKd79whUOA0GctJpa_OiszfRMk9_/exec';
-
-    const guestForm = document.getElementById('guestbook-form');
-    const epassResult = document.getElementById('epass-result');
-    let latestEPassText = '';
-
-    guestForm.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      let isValid = true;
-
-      const requiredIds = ['guest-name', 'guest-origin', 'guest-category', 'guest-wa'];
-      requiredIds.forEach(id => {
-        const el = document.getElementById(id);
-        const err = el.parentElement.querySelector('.error-msg');
-        let valid = el.value.trim() !== '';
-
-        if (id === 'guest-wa' && valid) {
-          valid = el.value.replace(/\D/g, '').length >= 9;
-        }
-
-        if (!valid) {
-          isValid = false;
-          el.classList.add('border-red-500', 'bg-red-50/40');
-          if (err) err.classList.remove('hidden');
-        } else {
-          el.classList.remove('border-red-500', 'bg-red-50/40');
-          if (err) err.classList.add('hidden');
-        }
-      });
-
-      if (!isValid) return;
-
-      const nameVal = document.getElementById('guest-name').value.trim();
-      const originVal = document.getElementById('guest-origin').value.trim();
-      const categoryVal = document.getElementById('guest-category').value;
-      const statusVal = document.getElementById('guest-status').value;
-
-      // Pembagian area duduk mengikuti Denah Tamu Undangan pada halaman.
-      // Tidak menetapkan nomor kursi individual.
-      let seatingArea = 'Area duduk dikonfirmasi oleh panitia';
-      if (categoryVal === 'Purna Racana / Alumni') {
-        seatingArea = 'Area VVIP • Baris Depan';
-      } else if (categoryVal === 'Delegasi Racana Sahabat / Putra') {
-        seatingArea = 'Area Sahabat • Serambi Utara Gedung';
-      } else if (categoryVal === 'Delegasi Racana Sahabat / Putri') {
-        seatingArea = 'Area Sahabat • Serambi Selatan Gedung';
-      }
-
-      if (statusVal.includes('Berhalangan')) {
-        seatingArea = 'Tidak ada penempatan area duduk (berhalangan hadir)';
-      }
-
-      // Penentuan Kode E-Pass
-      const randomNum = Math.floor(100 + Math.random() * 899);
-      const passCode = `ALF-2026-${randomNum}`;
-      const waVal = document.getElementById('guest-wa').value.trim();
-
-      // Pastikan URL Apps Script sudah dipasang sebelum data dikirim.
-      if (!GOOGLE_SHEETS_WEB_APP_URL.startsWith('https://script.google.com/macros/s/')) {
-        alert('Koneksi Google Spreadsheet belum diatur. Panitia perlu memasang URL Web App Apps Script pada file website.');
-        return;
-      }
-
-      const submitButton = guestForm.querySelector('button[type="submit"]');
-      const originalButtonHTML = submitButton.innerHTML;
-      submitButton.disabled = true;
-      submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Menyimpan data ke Spreadsheet...</span>';
-
-      const attendanceData = {
-        passCode: passCode,
-        nama: nameVal,
-        asal: originVal,
-        kategori: categoryVal,
-        whatsapp: waVal,
-        status: statusVal,
-        areaDuduk: seatingArea,
-        sumber: 'Website Buku Tamu Dies Maulidiyah'
-      };
-
-      try {
-        // Apps Script menerima POST text/plain; mode no-cors menghindari blokir CORS browser.
-        // Catatan: browser tidak dapat membaca balasan server dalam mode no-cors.
-        await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(attendanceData)
-        });
-      } catch (error) {
-        submitButton.disabled = false;
-        submitButton.innerHTML = originalButtonHTML;
-        alert('Pengiriman data gagal. Periksa koneksi internet, lalu coba kembali. E-Pass belum dibuat.');
-        console.error('Gagal mengirim data ke Google Spreadsheet:', error);
-        return;
-      }
-
-      // Isi data ke Kartu E-Pass
-      document.getElementById('pass-code').textContent = passCode;
-      document.getElementById('pass-name').textContent = nameVal;
-      document.getElementById('pass-origin').textContent = originVal;
-      document.getElementById('pass-category').textContent = categoryVal;
-      document.getElementById('pass-status').textContent = statusVal;
-      document.getElementById('pass-seating-area').textContent = seatingArea;
-
-      latestEPassText =
-`E-PASS DIES MAULIDIYAH RACANA AL-FARABY 04091
-Kampus       : UNIDA Gontor, Ponorogo
-Kode Pass    : ${passCode}
-Nama         : ${nameVal}
-Asal         : ${originVal}
-Kategori     : ${categoryVal}
-Status       : ${statusVal}
-Denah Duduk  : ${seatingArea}`;
-
-      // Pulihkan tombol. Permintaan telah dikirim ke endpoint Apps Script.
-      submitButton.disabled = false;
-      submitButton.innerHTML = originalButtonHTML;
-
-      // Tampilkan E-Pass
-      guestForm.classList.add('hidden');
-      epassResult.classList.remove('hidden');
-      epassResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-
-    // Salin Detail E-Pass
-    function copyEPass() {
-      const temp = document.createElement('textarea');
-      temp.value = latestEPassText;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        const toast = document.getElementById('copy-toast');
-        toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 3500);
-      } catch (e) {
-        console.error(e);
-      }
-      document.body.removeChild(temp);
-    }
-
-    // TAMBAHKAN FUNGSI INI DI BAWAHNYA:
-    async function downloadEPassJPG() {
-      const cardElement = document.getElementById('epass-card');
-      const btnDownload = document.getElementById('btn-download-jpg');
-      const passCode = document.getElementById('pass-code').textContent.trim();
-      const guestName = document.getElementById('pass-name').textContent.trim().replace(/[^a-zA-Z0-9]/g, '_');
-
-      const originalText = btnDownload.innerHTML;
-      btnDownload.disabled = true;
-      btnDownload.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Memproses Gambar...</span>';
-
-      try {
-        const canvas = await html2canvas(cardElement, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: '#2E1065'
-        });
-
-        const jpgDataUrl = canvas.toDataURL('image/jpeg', 0.95);
-
-        const downloadLink = document.createElement('a');
-        downloadLink.href = jpgDataUrl;
-        downloadLink.download = `E-Pass_${passCode}_${guestName}.jpg`;
-        document.body.appendChild(downloadLink);
-        downloadLink.click();
-        document.body.removeChild(downloadLink);
-      } catch (error) {
-        console.error('Gagal mengunduh E-Pass:', error);
-        alert('Gagal mengunduh gambar. Silakan screenshot kartu E-Pass Anda secara manual.');
-      } finally {
-        btnDownload.disabled = false;
-        btnDownload.innerHTML = originalText;
-      }
-    }
-
-  </script>
 </body>
 </html>
