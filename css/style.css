@@ -1,0 +1,113 @@
+/* ==========================================================================
+   ROYAL PURPLE & GOLD THEME — CUSTOM STYLESHEET
+   DIES MAULIDIYAH RACANA AL-FARABY 04091 UNIDA PONOROGO
+   ========================================================================== */
+
+/* Pola latar belakang mewah bernuansa perpaduan ungu royal & lavender */
+.royal-pattern {
+  background-color: #2E1065;
+  background-image: 
+    radial-gradient(circle at 18% 22%, rgba(192, 132, 252, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(126, 34, 206, 0.35) 0%, transparent 50%),
+    radial-gradient(rgba(233, 213, 255, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+/* Logo Wajib Satuan 04091 sebagai watermark di tengah Hero Section */
+.hero-logo-watermark {
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 56%, transparent 74%);
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 56%, transparent 74%);
+  filter: drop-shadow(0 0 36px rgba(192, 132, 252, 0.45)) contrast(1.06) saturate(1.12);
+}
+
+/* Kolase foto kegiatan di sekeliling logo Wajib Satuan pada Hero */
+.hero-photo-wall {
+  position: absolute;
+  inset: 84px 0 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-photo-card {
+  position: absolute;
+  width: clamp(180px, 15vw, 238px);
+  aspect-ratio: 4 / 5;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(233, 213, 255, 0.72);
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, rgba(233, 213, 255, 0.88), rgba(192, 132, 252, 0.45));
+  box-shadow: 0 22px 58px rgba(15, 4, 40, 0.48), 0 0 24px rgba(192, 132, 252, 0.16);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.hero-photo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.05rem;
+  filter: saturate(0.82) contrast(1.04);
+}
+
+.hero-photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 1.05rem;
+  background: linear-gradient(155deg, rgba(46, 16, 101, 0.02) 18%, rgba(46, 16, 101, 0.34) 100%);
+}
+
+.hero-photo-card--one {
+  top: 22px;
+  left: clamp(24px, 4.5vw, 78px);
+  transform: rotate(-8deg);
+}
+
+.hero-photo-card--two {
+  top: 42px;
+  right: clamp(24px, 4.5vw, 78px);
+  transform: rotate(8deg);
+}
+
+.hero-photo-card--three {
+  top: 390px;
+  left: clamp(38px, 7vw, 118px);
+  width: clamp(165px, 13.5vw, 215px);
+  transform: rotate(6deg);
+}
+
+.hero-photo-card--four {
+  top: 370px;
+  right: clamp(38px, 7vw, 118px);
+  width: clamp(165px, 13.5vw, 215px);
+  transform: rotate(-6deg);
+}
+
+@media (max-width: 1279px) {
+  .hero-photo-card {
+    width: clamp(112px, 14vw, 168px);
+    opacity: 0.23;
+    border-radius: 1rem;
+  }
+  .hero-photo-card--one { top: 56px; left: -18px; }
+  .hero-photo-card--two { top: 72px; right: -18px; }
+  .hero-photo-card--three,
+  .hero-photo-card--four { display: none; }
+}
+
+@media (max-width: 639px) {
+  .hero-photo-wall { inset: 76px 0 0; }
+  .hero-photo-card {
+    width: 94px;
+    padding: 3px;
+    opacity: 0.16;
+    border-radius: 0.8rem;
+  }
+  .hero-photo-card img { border-radius: 0.62rem; }
+  .hero-photo-card::after { inset: 3px; border-radius: 0.62rem; }
+  .hero-photo-card--one { top: 42px; left: -28px; transform: rotate(-10deg); }
+  .hero-photo-card--two { top: 54px; right: -28px; transform: rotate(10deg); }
+}
